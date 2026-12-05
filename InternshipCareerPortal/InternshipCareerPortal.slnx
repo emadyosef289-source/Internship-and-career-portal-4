@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="InternshipCareerPortal.AppHost/InternshipCareerPortal.AppHost.csproj" />
+  <Project Path="InternshipCareerPortal.Server/InternshipCareerPortal.Server.csproj" />
+</Solution>
