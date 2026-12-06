@@ -1,0 +1,53 @@
+﻿@model List<InternshipCareerPortal.Models.Application>
+
+<h2>My Applications</h2>
+
+<p>@TempData["Message"]</p>
+
+@if (Model.Count == 0)
+{
+    <p>No applications yet.</p>
+}
+
+<table class="table">
+
+    <tr>
+        <th>Internship</th>
+        <th>Application Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.InternshipListing.Title</td>
+
+            <td>@item.AppliedAt</td>
+
+            <td>@item.Status</td>
+
+            <td>
+
+                @if (item.Status == "Applied")
+                {
+                    <form asp-action="Withdraw" method="post">
+
+                        <input type="hidden"
+                               name="id"
+                               value="@item.ApplicationId" />
+
+                        <button class="btn btn-danger">
+                            Withdraw
+                        </button>
+
+                    </form>
+                }
+
+            </td>
+
+        </tr>
+    }
+
+</table>

@@ -1,0 +1,35 @@
+﻿@model InternshipCareerPortal.Models.Student
+
+<h2>Student Profile</h2>
+
+<p>@ViewBag.Message</p>
+
+<form asp-action="Profile" method="post">
+
+    <div class="mb-3">
+        <label>Major</label>
+        <input asp-for="Major" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Skills</label>
+        <input asp-for="Skills" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Graduation Year</label>
+        <input asp-for="GraduationYear" type="number"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Summary</label>
+        <textarea asp-for="Summary"
+                  class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Save Profile
+    </button>
+
+</form>

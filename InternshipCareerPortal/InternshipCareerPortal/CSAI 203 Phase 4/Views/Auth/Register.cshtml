@@ -1,0 +1,43 @@
+﻿@model InternshipCareerPortal.Models.RegisterViewModel
+
+<h2>Create Account</h2>
+
+<form asp-controller="Auth" asp-action="Register" method="post">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label>Full Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" type="email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+        <input asp-for="Password" type="password" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Account Type</label>
+        <select asp-for="Role" class="form-control">
+            <option value="">Select Role</option>
+            <option value="Student">Student</option>
+            <option value="Recruiter">Recruiter</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Register
+    </button>
+
+</form>
+
+<br />
+
+<a asp-controller="Auth" asp-action="Login">
+    Already have an account? Login
+</a>

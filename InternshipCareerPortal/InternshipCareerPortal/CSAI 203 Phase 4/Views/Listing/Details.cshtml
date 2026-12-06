@@ -1,0 +1,42 @@
+﻿@model InternshipCareerPortal.Models.InternshipListing
+
+<h2>@Model.Title</h2>
+
+<p>Company: @Model.CompanyProfile.Name</p>
+
+<p>Description: @Model.Description</p>
+
+<p>Location: @Model.Location</p>
+
+<p>Eligibility: @Model.Eligibility</p>
+
+<p>Skills: @Model.Skills</p>
+
+<p>Job Type: @Model.JobType</p>
+
+<p>Start Date: @Model.StartDate.ToShortDateString()</p>
+
+<p>End Date: @Model.EndDate.ToShortDateString()</p>
+
+<p>Deadline: @Model.Deadline.ToShortDateString()</p>
+
+<form asp-controller="Application"
+      asp-action="Apply"
+      method="post">
+
+    <input type="hidden"
+           name="listingId"
+           value="@Model.ListingId" />
+
+    <label>Cover Note</label>
+
+    <textarea name="coverNote"
+              class="form-control"></textarea>
+
+    <br />
+
+    <button class="btn btn-primary">
+        Apply Now
+    </button>
+
+</form>
