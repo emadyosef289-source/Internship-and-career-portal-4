@@ -1,0 +1,36 @@
+﻿@model InternshipCareerPortal.Models.CV
+
+<h2>My CV</h2>
+
+<p>@TempData["Message"]</p>
+
+@if (Model != null)
+{
+    <p>Current CV: @Model.FileName</p>
+
+    <a asp-action="DownloadCV" asp-route-id="@Model.CVId">
+        Download CV
+    </a>
+}
+else
+{
+    <p>No CV uploaded yet.</p>
+}
+
+<form asp-action="UploadCV"
+      method="post"
+      enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label>Select CV (PDF)</label>
+
+        <input type="file" name="file"
+               accept=".pdf"
+               class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Upload / Replace CV
+    </button>
+
+</form>

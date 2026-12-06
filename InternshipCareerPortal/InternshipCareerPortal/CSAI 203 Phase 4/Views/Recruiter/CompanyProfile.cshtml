@@ -1,0 +1,38 @@
+﻿@model InternshipCareerPortal.Models.CompanyProfile
+
+<h2>Company Profile</h2>
+
+<p>@TempData["Message"]</p>
+
+<p>Verification Status: @Model.VerificationStatus</p>
+
+<form asp-action="CompanyProfile" method="post">
+
+    <div class="mb-3">
+        <label>Company Name</label>
+        <input asp-for="Name" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea asp-for="Description"
+                  class="form-control" required></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Website</label>
+        <input asp-for="Website"
+               class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Contact</label>
+        <input asp-for="Contact"
+               class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Save Company Profile
+    </button>
+
+</form>
